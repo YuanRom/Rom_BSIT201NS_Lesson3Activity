@@ -52,15 +52,14 @@ namespace Rom_BSIT201NS_Lesson3Activity
 
         private void button1_Click(object sender, EventArgs e)
         {
-            // 1. Define Fixed Fees (Adjust these amounts to your school's actual rates)
             double sapFee = 1500.00;
             double ciscoFee = 2500.00;
             double bookletFee = 150.00;
-            double miscFee = 3000.00; // Example Miscellaneous fee
-            double pricePerUnit = 500.00; // Example price per credit unit
-            double comLabFee = 1200.00; // Example Computer Lab fee
+            double miscFee = 3000.00;
+            double pricePerUnit = 500.00; 
+            double comLabFee = 1200.00; 
 
-            // 2. Calculate Total Units from your txtcredit1-7 fields
+            
             double totalUnits = 0;
             for (int i = 1; i <= 7; i++)
             {
@@ -71,35 +70,34 @@ namespace Rom_BSIT201NS_Lesson3Activity
                 }
             }
 
-            // 3. Perform Calculations
+           
             double totalTuition = totalUnits * pricePerUnit;
             double totalOtherFees = comLabFee + sapFee + ciscoFee + bookletFee;
             double totalTuitionAndFees = totalTuition + miscFee + totalOtherFees;
 
-            // 4. Installment Logic (Example: 25% each for Downpayment and 3 installments)
+            
             double installmentAmount = totalTuitionAndFees / 4;
 
-            // 5. Display Results in TextBoxes
-            // Fixed values
+            
             txtSAPFee.Text = sapFee.ToString("N2");
             txtCiscoFee.Text = ciscoFee.ToString("N2");
             txtBookletFee.Text = bookletFee.ToString("N2");
             txtComLabFee.Text = comLabFee.ToString("N2");
             txtMiscFee.Text = miscFee.ToString("N2");
 
-            // Computed Totals
+            
             txtTotalCreditUnits.Text = totalUnits.ToString();
             txtTotalTuition.Text = totalTuition.ToString("N2");
             txtTotalOtherFees.Text = totalOtherFees.ToString("N2");
             txtTotalTuitionAndFees.Text = totalTuitionAndFees.ToString("N2");
 
-            // Installment Information
+            
             txtDownpayment.Text = installmentAmount.ToString("N2");
             txt1stInstallment.Text = installmentAmount.ToString("N2");
             txt2ndInstallment.Text = installmentAmount.ToString("N2");
             txt3rdInstallment.Text = installmentAmount.ToString("N2");
 
-            // Grand Total
+           
             txtGrandTotal.Text = totalTuitionAndFees.ToString("N2");
             double total = 0;
 
